@@ -6,7 +6,7 @@ namespace SmallSafe.Secure.Dictionary;
 
 public class WordDictionary(ILogger<WordDictionary> logger) : IWordDictionary
 {
-    private const string BaseResourcePath = "SmallSafe.Secure.Dictionary.";
+    private const string DictionaryResourcePath = "SmallSafe.Secure.Dictionary.allwords_wordset.txt.gz";
 
     private List<string> _words = [];
 
@@ -15,10 +15,9 @@ public class WordDictionary(ILogger<WordDictionary> logger) : IWordDictionary
     public async Task<int> LoadAsync()
     {
         List<string> dictWords = new(100_000);
-        var dict = BaseResourcePath + "allwords_wordset.txt.gz";
-        logger.LogDebug("Using dictionary resource {Dict}", dict);
+        logger.LogDebug("Using dictionary resource {DictionaryResourcePath}", DictionaryResourcePath);
 
-        await using var resourceStream = typeof(WordDictionary).GetTypeInfo().Assembly.GetManifestResourceStream(dict) ?? throw new InvalidOperationException($"Cannot load word dictionary resource {dict}");
+        await using var resourceStream = typeof(WordDictionary).GetTypeInfo().Assembly.GetManifestResourceStream(DictionaryResourcePath) ?? throw new InvalidOperationException($"Cannot load word dictionary resource {DictionaryResourcePath}");
         await using GZipStream inputGZipStream = new(resourceStream, CompressionMode.Decompress);
         using StreamReader dictStream = new(inputGZipStream);
 
@@ -27,7 +26,7 @@ public class WordDictionary(ILogger<WordDictionary> logger) : IWordDictionary
             dictWords.Add(line);
 
         _words = dictWords;
-        logger.LogInformation("Successfully loaded dictionary {Dict}. Word count: {Count}", dict, _words.Count);
+        logger.LogInformation("Successfully loaded dictionary {Dict}. Word count: {Count}", DictionaryResourcePath, _words.Count);
         return _words.Count;
     }
 }

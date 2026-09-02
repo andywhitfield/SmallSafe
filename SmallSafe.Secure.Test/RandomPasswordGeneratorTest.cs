@@ -28,13 +28,12 @@ public class RandomPasswordGeneratorTest
         randomPasswordGenerator.MinimumLength = 10;
         randomPasswordGenerator.MaximumLength = 15;
         foreach (var password in GeneratePasswords(randomPasswordGenerator))
-            Assert.IsTrue(password.Length >= 10 && password.Length <= 15);
-
+            Assert.IsInRange(10, 15, password.Length);
 
         randomPasswordGenerator.MinimumLength = 20;
         randomPasswordGenerator.MaximumLength = 30;
         foreach (var password in GeneratePasswords(randomPasswordGenerator))
-            Assert.IsTrue(password.Length >= 20 && password.Length <= 30);
+            Assert.IsInRange(20, 30, password.Length);
     }
 
     [TestMethod]
@@ -46,7 +45,7 @@ public class RandomPasswordGeneratorTest
 
         randomPasswordGenerator.AllowNumbers = false;
         foreach (var password in GeneratePasswords(randomPasswordGenerator))
-            Assert.IsFalse(password.Any(c => char.IsDigit(c)), $"Password contains number! ${password}");
+            Assert.DoesNotContain(c => char.IsDigit(c), password, $"Password contains number! ${password}");
 
         randomPasswordGenerator.AllowNumbers = true;
         randomPasswordGenerator.AllowPunctuation = false;
@@ -54,6 +53,20 @@ public class RandomPasswordGeneratorTest
             Assert.IsTrue(password.All(c => char.IsLetterOrDigit(c)), $"Password contains punctunation! ${password}");
     }
 
-    private IEnumerable<string> GeneratePasswords(RandomPasswordGenerator generator) =>
+    [TestMethod]
+    public async Task GeneratePasswordsWithoutSpaces()
+    {
+        WordDictionary dict = new(Mock.Of<ILogger<WordDictionary>>());
+        await dict.LoadAsync();
+        RandomPasswordGenerator randomPasswordGenerator = new(dict) { MinimumLength = 30 };
+        foreach (var password in GeneratePasswords(randomPasswordGenerator))
+            Assert.Contains(" ", password, $"Password does not contain a space! ${password}");
+
+        randomPasswordGenerator.AllowSpaces = false;
+        foreach (var password in GeneratePasswords(randomPasswordGenerator))
+            Assert.DoesNotContain(" ", password, $"Password contains a space! ${password}");
+    }
+
+    private static IEnumerable<string> GeneratePasswords(RandomPasswordGenerator generator) =>
         Enumerable.Range(1, 100).Select(_ => generator.Generate());
 }
