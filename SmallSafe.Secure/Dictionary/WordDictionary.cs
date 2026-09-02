@@ -1,53 +1,33 @@
+using System.IO.Compression;
 using System.Reflection;
-using System.Text;
+using Microsoft.Extensions.Logging;
 
 namespace SmallSafe.Secure.Dictionary;
 
-public class WordDictionary : IWordDictionary
+public class WordDictionary(ILogger<WordDictionary> logger) : IWordDictionary
 {
     private const string BaseResourcePath = "SmallSafe.Secure.Dictionary.";
 
-    private static readonly string[] _dictionaryFiles = new[] {
-        BaseResourcePath + "data.adj",
-        BaseResourcePath + "data.adv",
-        BaseResourcePath + "data.noun",
-        BaseResourcePath + "data.verb"
-    };
+    private List<string> _words = [];
 
-    private List<string>? _words;
-
-    public ICollection<string> Words => (ICollection<string>?) _words ?? Array.Empty<string>();
+    public ICollection<string> Words => _words;
 
     public async Task<int> LoadAsync()
     {
-        List<string> dictWords = new(150000);
-        var assem = typeof(WordDictionary).GetTypeInfo().Assembly;
-        StringBuilder word = new();
-        foreach (var dict in _dictionaryFiles)
-        {
-            using StreamReader dictStream = new(assem.GetManifestResourceStream(dict) ?? throw new InvalidOperationException($"Cannot load word dictionary resource {dict}"));
+        List<string> dictWords = new(100_000);
+        var dict = BaseResourcePath + "allwords_wordset.txt.gz";
+        logger.LogDebug("Using dictionary resource {Dict}", dict);
 
-            string? line;
-            while ((line = await dictStream.ReadLineAsync()) != null)
-            {
-                // lots of magic numbers...
-                // the dictionary line has 16 characters of preamble, followed
-                // by a space (index 16), then the word followed by a space.
-                if (line.Length < 18 || line[0] == ' ' || line[16] != ' ')
-                    continue;
+        await using var resourceStream = typeof(WordDictionary).GetTypeInfo().Assembly.GetManifestResourceStream(dict) ?? throw new InvalidOperationException($"Cannot load word dictionary resource {dict}");
+        await using GZipStream inputGZipStream = new(resourceStream, CompressionMode.Decompress);
+        using StreamReader dictStream = new(inputGZipStream);
 
-                word.Clear();
-                foreach (var c in line.Skip(17))
-                {
-                    if (c == ' ')
-                        break;
+        string? line;
+        while ((line = await dictStream.ReadLineAsync()) != null)
+            dictWords.Add(line);
 
-                    word.Append(c == '_' ? ' ' : c);
-                }
-                dictWords.Add(word.ToString());
-            }
-        }
         _words = dictWords;
+        logger.LogInformation("Successfully loaded dictionary {Dict}. Word count: {Count}", dict, _words.Count);
         return _words.Count;
     }
 }

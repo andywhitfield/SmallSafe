@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="SmallSafe.Cli/SmallSafe.Cli.csproj" />
+  <Project Path="SmallSafe.Secure.Test/SmallSafe.Secure.Test.csproj" />
+  <Project Path="SmallSafe.Secure/SmallSafe.Secure.csproj" />
+  <Project Path="SmallSafe.Web.Test/SmallSafe.Web.Test.csproj" />
+  <Project Path="SmallSafe.Web/SmallSafe.Web.csproj" />
+  <Project Path="SmallSafe.WordsetDictionary/SmallSafe.WordsetDictionary.csproj" />
+</Solution>

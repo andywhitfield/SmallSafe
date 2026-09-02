@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging;
+using Moq;
 using SmallSafe.Secure.Dictionary;
 
 namespace SmallSafe.Secure.Test;
@@ -8,7 +10,7 @@ public class RandomPasswordGeneratorTest
     [TestMethod]
     public async Task GeneratePasswordsWithExpectedLengths()
     {
-        WordDictionary dict = new();
+        WordDictionary dict = new(Mock.Of<ILogger<WordDictionary>>());
         await dict.LoadAsync();
         RandomPasswordGenerator randomPasswordGenerator = new(dict);
 
@@ -38,7 +40,7 @@ public class RandomPasswordGeneratorTest
     [TestMethod]
     public async Task GeneratePasswordsWithAllowedValues()
     {
-        WordDictionary dict = new();
+        WordDictionary dict = new(Mock.Of<ILogger<WordDictionary>>());
         await dict.LoadAsync();
         RandomPasswordGenerator randomPasswordGenerator = new(dict);
 

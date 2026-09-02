@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <EmbeddedResource Include="Dictionary\data.*" />
+    <EmbeddedResource Include="Dictionary\allwords_wordset.txt.gz" />
   </ItemGroup>
 
   <ItemGroup>
