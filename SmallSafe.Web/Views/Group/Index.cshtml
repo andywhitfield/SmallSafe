@@ -2,7 +2,7 @@
 
 <article>
     <div class="ss-group-toolbar">
-    <a href="~/">&lt; Back</a> | <form method="post" action="/group/@Model.Group.Id/sort">@Html.AntiForgeryToken()<button title="Sort entires by name">Sort by name</button></form> | <input type="text" name="filter" placeholder="Filter..." /> | <form method="get" action="/group/@Model.Group.Id"><input type="checkbox" id="showdeleted" name="showdeleted" value="true" onChange="this.form.submit()" @if (Model.ShowDeleted) {<text>checked </text>}/><label for="showdeleted"> Show deleted</label></form>
+    <a href="~/">&lt; Back</a> | <form method="post" action="/group/@Model.Group.Id/sort">@Html.AntiForgeryToken()<button title="Sort entires by name">Sort by name</button></form> | <input type="text" name="filter" placeholder="Filter..." class="ss-forwardslash" /> | <form method="get" action="/group/@Model.Group.Id"><input type="checkbox" id="showdeleted" name="showdeleted" value="true" onChange="this.form.submit()" @if (Model.ShowDeleted) {<text>checked </text>}/><label for="showdeleted"> Show deleted</label></form>
     </div>
 
     <p>

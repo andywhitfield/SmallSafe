@@ -81,6 +81,22 @@ function ssInitialise() {
     if (filterValue.trim() !== '')
         $('input[name="filter"]').val(filterValue).trigger('keyup');
 
+    let focusFilter = $('input.ss-forwardslash');
+    if (focusFilter.length > 0) {
+        console.log('there is a forward slash input, setting up keydown event');
+        $('body').keydown(function(evt) {
+            if (evt.which == 191) {
+                if (focusFilter.is(":focus")) {
+                    console.log('filter input already focused, ignoring');
+                    return;
+                }
+
+                focusFilter.trigger('focus');
+                evt.preventDefault();
+            }
+        });
+    }
+
     $('ul.ss-list').sortable({
         handle: '.ss-list-item-drag-handle',
         isValidTarget: function(item, container) {
