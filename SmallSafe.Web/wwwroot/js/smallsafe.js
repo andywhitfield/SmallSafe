@@ -38,13 +38,13 @@ function ssInitialise() {
     });
 
     $('form[name="generatepassword"]').submit(function(event) {
-        $.getJSON('/api/generatepassword?genpwmin='+$('form[name="generatepassword"] input[name="genpwmin"]').val()+'&genpwmax='+$('form[name="generatepassword"] input[name="genpwmax"]').val()+'&genpwnums='+($('form[name="generatepassword"] input[name="genpwnums"]').is(':checked') ? 'true' : 'false')+'&genpwallchars='+($('form[name="generatepassword"] input[name="genpwallchars"]').is(':checked') ? 'true' : 'false')+'')
+        $.getJSON('/api/generatepassword?genpwmin='+$('form[name="generatepassword"] input[name="genpwmin"]').val()+'&genpwmax='+$('form[name="generatepassword"] input[name="genpwmax"]').val()+'&genpwnums='+($('form[name="generatepassword"] input[name="genpwnums"]').is(':checked') ? 'true' : 'false')+'&genpwallchars='+($('form[name="generatepassword"] input[name="genpwallchars"]').is(':checked') ? 'true' : 'false')+'&genpwspaces='+($('form[name="generatepassword"] input[name="genpwspaces"]').is(':checked') ? 'true' : 'false')+'')
             .done(function(data) {
                 $('.generated-passwords').empty();
                 data.forEach(pw => {
-                    let $newPw = $('.generated-passwords').append('<div><button title="Copy password to the clipboard"><img src="/images/copy.png" height="15" width="15" /></button> <input type="text" /></div>');
+                    let $newPw = $('.generated-passwords').append('<div class="ss-pw-row"><button title="Copy password to the clipboard"><img src="/images/copy.png" height="15" width="15" /></button> <span class="ss-pw"></span></div>');
                     $('div:last button', $newPw).attr('data-clipboard', pw);
-                    $('div:last input', $newPw).val(pw);
+                    $('div:last span', $newPw).text(pw);
                 });
                 $('.generated-passwords button[data-clipboard]').click(function() {
                     ssCopyToClipboard($(this).attr('data-clipboard'));

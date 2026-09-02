@@ -5,18 +5,17 @@ using SmallSafe.Secure.Dictionary;
 
 namespace SmallSafe.Secure;
 
-public class RandomPasswordGenerator : IRandomPasswordGenerator
+public class RandomPasswordGenerator(IWordDictionary dictionary) : IRandomPasswordGenerator
 {
     private static readonly RandomNumberGenerator _rng = RandomNumberGenerator.Create();
-    private readonly IWordDictionary _dictionary;
-    private readonly HashSet<string> _endPunctuation = new() { ",", ".", "!", "?", "$", "*", ":", ";" };
-    private readonly HashSet<string> _middlePunctuation = new() { " ", ",", "-", "/", "'", "\"", "$", "%", "@", "(", ")", "&", "*", ":", ";" };
-    private readonly HashSet<string> _allNumbers = Enumerable.Range(0, 10).Select(i => i.ToString(CultureInfo.InvariantCulture)).ToHashSet();
-
-    public RandomPasswordGenerator(IWordDictionary dictionary) => _dictionary = dictionary;
+    private readonly HashSet<string> _endPunctuation = [",", ".", "!", "?", "$", "*", ":", ";"];
+    private readonly HashSet<string> _middlePunctuation = [",", "-", "/", "'", "\"", "$", "%", "@", "(", ")", "&", "*", ":", ";"];
+    private readonly HashSet<string> _middlePunctuationWithSpace = [" ", ",", "-", "/", "'", "\"", "$", "%", "@", "(", ")", "&", "*", ":", ";"];
+    private readonly HashSet<string> _allNumbers = [.. Enumerable.Range(0, 10).Select(i => i.ToString(CultureInfo.InvariantCulture))];
 
     public bool AllowNumbers { get; set; } = true;
     public bool AllowPunctuation { get; set; } = true;
+    public bool AllowSpaces { get; set; } = true;
     public int MinimumLength { get; set; } = 12;
     public int MaximumLength { get; set; } = 0;
 
@@ -28,7 +27,7 @@ public class RandomPasswordGenerator : IRandomPasswordGenerator
             password.Append(WordFrom(_allNumbers));
 
             if (AllowPunctuation)
-                password.Append(WordFrom(_middlePunctuation));
+                password.Append(WordFrom(AllowSpaces ? _middlePunctuationWithSpace : _middlePunctuation));
         }
 
         var addNumber = true;
@@ -46,7 +45,7 @@ public class RandomPasswordGenerator : IRandomPasswordGenerator
             if (!addNumber)
             {
                 if (AllowPunctuation)
-                    password.Append(wordsAdded % 2 == 0 ? WordFrom(_middlePunctuation) : " ");
+                    password.Append(wordsAdded % 2 == 0 ? WordFrom(AllowSpaces ? _middlePunctuationWithSpace : _middlePunctuation) : (AllowSpaces ? " " : ""));
                 else if (AllowNumbers && wordsAdded % 2 == 0)
                     password.Append(WordFrom(_allNumbers));
             }
@@ -56,7 +55,7 @@ public class RandomPasswordGenerator : IRandomPasswordGenerator
 
             string? wordToAdd;
             while (
-                (wordToAdd = WordFrom(_dictionary.Words, maxWordLength: maxPasswordLength - password.Length)) == null ||
+                (wordToAdd = WordFrom(dictionary.Words, maxWordLength: maxPasswordLength - password.Length)) == null ||
                 (!AllowNumbers && wordToAdd.Any(char.IsDigit)) ||
                 (!AllowPunctuation && wordToAdd.Any(c => !char.IsLetterOrDigit(c)))) { }
             password.Append(wordToAdd);
@@ -91,7 +90,7 @@ public class RandomPasswordGenerator : IRandomPasswordGenerator
 
             if (AllowPunctuation)
             {
-                word = word.Replace('_', ' ');
+                word = word.Replace('_', AllowSpaces ? ' ' : '-');
             }
             else
             {

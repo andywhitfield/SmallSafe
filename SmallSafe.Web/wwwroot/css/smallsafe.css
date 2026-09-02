@@ -278,17 +278,36 @@ textarea#newencryptedvalue {
     display: none;
 }
 
+.ss-pw-row {
+    padding: 0px 0px 5px 0px;
+}
+
+.ss-pw {
+    border: 1px solid #9eaabc;
+    padding: 2px;
+    -webkit-touch-callout: all;
+    -webkit-user-select: all;
+    -khtml-user-select: all;
+    -moz-user-select: all;
+    -ms-user-select: all;
+    user-select: all;
+    word-break: break-all;
+}
+
 @media (max-width: 600px) {
     header {
         -webkit-flex-direction: column;
         flex-direction: column;
     }
+
     aside {
         display: none;
     }
+
     .nav-show {
         display: inline;
     }
+
     .narrow-hide {
         display: none;
     }
@@ -298,10 +317,12 @@ textarea#newencryptedvalue {
     body {
         background-color: black;
     }
+
     article {
         background-color: black;
         color: white;
     }
+
     main,
     footer,
     article a,
