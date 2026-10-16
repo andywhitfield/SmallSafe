@@ -53,8 +53,8 @@ public class Startup
             .AddAuthorization(options => options.AddPolicy(TwoFactorRequirement.PolicyName, policy => policy.AddRequirements(new TwoFactorRequirement())))
             .AddFido2(options =>
             {
-                options.ServerName = "Small:Safe";
-                options.ServerDomain = Configuration.GetValue<string>("FidoDomain");
+                options.RPName = "Small:Safe";
+                options.RPID = Configuration.GetValue<string>("FidoDomain");
                 options.Origins = ImmutableHashSet.Create(Configuration.GetValue<string>("FidoOrigins"));
             });
         services.AddHttpContextAccessor();

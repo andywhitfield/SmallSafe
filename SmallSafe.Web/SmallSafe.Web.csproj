@@ -2,13 +2,13 @@
 
   <ItemGroup>
     <PackageReference Include="BuildBundlerMinifier" Version="*" />
-    <PackageReference Include="Dropbox.Api" Version="7.2.*" />
-    <PackageReference Include="Fido2.AspNet" Version="4.0.*" />
+    <PackageReference Include="Dropbox.Api" Version="7.4.*" />
+    <PackageReference Include="Fido2.AspNet" Version="4.3.*" />
     <PackageReference Include="GoogleAuthenticator" Version="3.2.*" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.*" Condition="'$(Configuration)' == 'Debug'" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*" PrivateAssets="All" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.*" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.22.*" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.*" />
   </ItemGroup>
 
   <ItemGroup>

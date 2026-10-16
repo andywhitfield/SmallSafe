@@ -97,14 +97,11 @@ function ssInitialise() {
         });
     }
 
-    $('ul.ss-list').sortable({
+    Sortable.create($('ul.ss-list-item').get(0), {
         handle: '.ss-list-item-drag-handle',
-        isValidTarget: function(item, container) {
-            return container.el[0].className.includes('ss-list-item');
-        },
-        onDrop: function(item, container, _super, event) {
-            _super(item, container, event);
-
+        animation: 150,
+        onEnd: function(evt) {
+            let item = $(evt.item);
             let groupMoved = item.attr('data-group');
             let entryMoved = item.attr('data-entry');
             if (typeof groupMoved !== 'undefined' && typeof entryMoved !== 'undefined') {

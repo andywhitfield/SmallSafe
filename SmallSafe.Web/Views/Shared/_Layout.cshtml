@@ -7,12 +7,11 @@
     <link rel="icon" sizes="16x16" href="/images/ss.png">
     <link rel="apple-touch-icon" href="/images/ss.png" sizes="32x32" />
     <title>Small:Safe</title>
-
     <environment names="Development">
-        <link rel="stylesheet" href="/css/smallsafe.css" />
+    <link rel="stylesheet" href="/css/smallsafe.css" />
     </environment>
     <environment names="Staging,Production">
-        <link rel="stylesheet" href="/css/smallsafe.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/smallsafe.min.css" asp-append-version="true" />
     </environment>
     @RenderSection("HeaderScripts", required: false)
 </head>
@@ -105,31 +104,20 @@
         &#169; @DateTime.Today.Year Small:Safe
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-            asp-fallback-src="/lib/jquery/jquery.min.js"
-            asp-fallback-test="window.jQuery"
-            crossorigin="anonymous">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-sortable/0.9.13/jquery-sortable-min.js"
-            asp-fallback-src="/lib/jquery-sortable/jquery-sortable-min.js"
-            asp-fallback-test="window.jQuery"
-            crossorigin="anonymous">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.blockUI/2.70/jquery.blockUI.min.js"
-            asp-fallback-src="/lib/jquery-blockui/jquery.blockui.min.js"
-            asp-fallback-test="window.jQuery"
-            crossorigin="anonymous">
-    </script>
+    <div id="login-timeout"><p><h1>Login timed out, reloading...</h1></p></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js" integrity="sha512-8LENNbXmzI/Gbj+OwXmqR6V4QaUAw0/porPzy1+dQoJqC0JPHedWoe0DDOTL2uHA5XXJyIsPtiMHH86pVlay6A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.7/Sortable.min.js" integrity="sha512-ri8dokds012Oxz+iFzMs4KNJXVc+h7J1zq6unM1NTtzBLj4jD1R5BWiK6QycK0TdSdkt7zYcIcv6sUPhmYkbdQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <environment names="Development">
-        <script src="/js/smallsafe.js" asp-append-version="true"></script>
+    <script src="/js/smallsafe.js" asp-append-version="true"></script>
     </environment>
     <environment names="Staging,Production">
-        <script src="/js/smallsafe.min.js" asp-append-version="true"></script>
+    <script src="/js/smallsafe.min.js" asp-append-version="true"></script>
     </environment>
 
     <script type="text/javascript">
         function forceReload() {
-            $.blockUI({message:'<p><h1>Login timed out, reloading...</h1></p>'});
+            $('#login-timeout').show();
             window.location.reload(true);
         }
 

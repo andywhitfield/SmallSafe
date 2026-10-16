@@ -5,8 +5,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="coverlet.collector" Version="10.0.*" />
-    <PackageReference Include="Moq" Version="4.20.*" />
+    <PackageReference Include="coverlet.collector" Version="10.1.*" />
+    <PackageReference Include="Moq" Version="4.21.*" />
   </ItemGroup>
 
   <ItemGroup>
