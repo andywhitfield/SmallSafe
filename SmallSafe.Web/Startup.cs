@@ -88,10 +88,6 @@ public class Startup
 
         services.AddMvc().AddSessionStateTempDataProvider();
         var builder = services.AddRazorPages();
-#if DEBUG
-        if (Environment.IsDevelopment())
-            builder.AddRazorRuntimeCompilation();
-#endif
         services.AddCors();
         services.AddDistributedMemoryCache();
         services.AddSession(options =>
