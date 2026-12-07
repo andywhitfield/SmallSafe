@@ -55,11 +55,12 @@
     </header>
 
     <main>
+        @if (Model.ShowGeneratePassword) {
         <aside>
             <nav>
                 <form name="generatepassword" method="get">
                 <fieldset>
-                <legend>Password Generator</legend>
+                <legend><a href="/password-generator" target="_blank" title="Open the password generator in a new window">Password Generator &#8614;</a></legend>
                 
                 <div>
                 <label for="genpwmin" title="Minimum length of the generated password">Min length:</label>
@@ -96,6 +97,7 @@
                 <p class="generated-passwords"></p>
             </nav>
         </aside>
+        }
 
         @RenderBody()
     </main>
@@ -106,7 +108,7 @@
 
     <div id="login-timeout"><p><h1>Login timed out, reloading...</h1></p></div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js" integrity="sha512-8LENNbXmzI/Gbj+OwXmqR6V4QaUAw0/porPzy1+dQoJqC0JPHedWoe0DDOTL2uHA5XXJyIsPtiMHH86pVlay6A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js" integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.7/Sortable.min.js" integrity="sha512-ri8dokds012Oxz+iFzMs4KNJXVc+h7J1zq6unM1NTtzBLj4jD1R5BWiK6QycK0TdSdkt7zYcIcv6sUPhmYkbdQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <environment names="Development">
     <script src="/js/smallsafe.js" asp-append-version="true"></script>

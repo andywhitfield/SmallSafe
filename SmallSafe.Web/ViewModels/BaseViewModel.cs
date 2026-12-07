@@ -1,13 +1,8 @@
 namespace SmallSafe.Web.ViewModels;
 
-public abstract class BaseViewModel
+public abstract class BaseViewModel(HttpContext context, string? find = null, bool showGeneratePassword = true)
 {
-    protected BaseViewModel(HttpContext context, string? find = null)
-    {
-        IsLoggedIn = context.User?.Identity?.IsAuthenticated ?? false;
-        Find = find ?? "";
-    }
-
-    public bool IsLoggedIn { get; init; }
-    public string Find { get; init; }
+    public bool IsLoggedIn { get; init; } = context.User?.Identity?.IsAuthenticated ?? false;
+    public string Find { get; init; } = find ?? "";
+    public bool ShowGeneratePassword { get; init; } = showGeneratePassword;
 }

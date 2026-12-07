@@ -315,6 +315,8 @@ textarea#newencryptedvalue {
     padding-top: 40px;
 }
 
+legend a, legend a:link, legend a:visited { color: white;}
+
 @media (max-width: 600px) {
     header {
         -webkit-flex-direction: column;

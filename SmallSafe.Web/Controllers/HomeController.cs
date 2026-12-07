@@ -42,5 +42,8 @@ public class HomeController(
         return View(new IndexViewModel(HttpContext, groups.Where(g => (showdeleted ?? false) || g.DeletedTimestamp == null), showdeleted ?? false));
     }
 
+    [HttpGet("~/password-generator")]
+    public IActionResult PasswordGenerator() => View("PasswordGenerator", new PasswordGeneratorViewModel(HttpContext));
+
     public IActionResult Error() => View(new ErrorViewModel(HttpContext));
 }
